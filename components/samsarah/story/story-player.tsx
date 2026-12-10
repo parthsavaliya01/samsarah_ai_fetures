@@ -68,7 +68,7 @@ export function StoryPlayer() {
           </Link>
           <h2 className="text-2xl font-semibold text-foreground">A day with the AI Guru</h2>
           <p className="max-w-2xl text-sm text-muted-foreground">
-            One illustrative day for Dheeraj, using only the AI/ML features in scope. Watch how the Guru and its specialists
+            One illustrative day for Parth, using only the AI/ML features in scope. Watch how the Guru and its specialists
             understand, route and answer — across the modules with AI scope.
           </p>
         </div>
@@ -185,10 +185,10 @@ function MomentStage({ moment }: { moment: Moment }) {
             {moment.starter === "guru"
               ? "The Guru starts it"
               : moment.starter === "voice"
-                ? "Dheeraj speaks"
+                ? "Parth speaks"
                 : moment.starter === "setup"
                   ? "First launch"
-                  : "Dheeraj asks"}
+                  : "Parth asks"}
           </p>
           <h3 className="mt-1 text-xl font-semibold text-foreground">{moment.title}</h3>
         </div>
@@ -447,7 +447,7 @@ function EndOfDay() {
     <div className="flex flex-col gap-6 rounded-2xl border border-border p-4 sm:p-6">
       <div>
         <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">Night</p>
-        <h3 className="mt-1 text-xl font-semibold text-foreground">End of Dheeraj&apos;s day</h3>
+        <h3 className="mt-1 text-xl font-semibold text-foreground">End of Parth&apos;s day</h3>
         <p className="text-sm text-muted-foreground">Not answers — outcomes.</p>
       </div>
 

@@ -120,7 +120,7 @@ function GuruContent({ moment, asked }: { moment: Moment; asked: string[] }) {
     case "horoscope":
       return (
         <>
-          <GuruBubble>Here&apos;s your week, Dheeraj, and a first look at your Kundli:</GuruBubble>
+          <GuruBubble>Here&apos;s your week, Parth, and a first look at your Kundli:</GuruBubble>
           <Card delay={0.2}>
             <CardTitle icon={<Sun className="size-3" />}>♉ Taurus · this week</CardTitle>
             Venus favours calm decisions early in the week. Save the big conversations for Friday, when the Moon is with you.
@@ -193,7 +193,7 @@ function GuruContent({ moment, asked }: { moment: Moment; asked: string[] }) {
       return (
         <>
           <p className={cn("ml-auto rounded-full bg-white px-2 py-1 text-[9.5px]", S.muted)}>😔 Mood: Sad · “presentation went badly”</p>
-          <GuruBubble>Today sounds heavy, Dheeraj. Ten quiet minutes might help the evening feel lighter.</GuruBubble>
+          <GuruBubble>Today sounds heavy, Parth. Ten quiet minutes might help the evening feel lighter.</GuruBubble>
           <RecommendationCard
             delay={0.2}
             icon={<Moon className="size-4" />}
@@ -282,7 +282,7 @@ function HomeScreen({ withGuru, revealed }: { withGuru: boolean; revealed: boole
       <div className="flex min-h-0 flex-1 flex-col gap-2.5 overflow-hidden px-4 pt-1">
         <div className="flex items-start justify-between">
           <div>
-            <p className={cn("text-[17px] font-semibold", serif.className)}>Hello, Dheeraj!</p>
+            <p className={cn("text-[17px] font-semibold", serif.className)}>Hello, Parth!</p>
             <p className={cn("text-[10px]", S.muted)}>Wed, Jun 25</p>
           </div>
           <div className="flex gap-1.5">
@@ -304,7 +304,7 @@ function HomeScreen({ withGuru, revealed }: { withGuru: boolean; revealed: boole
             >
               <div className="mb-1.5 flex items-center gap-2">
                 <GuruAvatar size={20} />
-                <p className={cn("text-[13px] font-semibold", serif.className)}>Your day, Dheeraj · ♉ Taurus</p>
+                <p className={cn("text-[13px] font-semibold", serif.className)}>Your day, Parth · ♉ Taurus</p>
               </div>
               <p className="text-[10.5px] leading-snug">
                 Today&apos;s transits favour steady, careful work — a good day to finish what you started.
@@ -392,7 +392,7 @@ function VoiceScreen({ text }: { text: string }) {
 
 function OnboardingScreen({ revealed }: { revealed: boolean }) {
   const answers: [string, string][] = [
-    ["Name", "Dheeraj"],
+    ["Name", "Parth"],
     ["Born", "14 May 1994"],
     ["Language", "Hindi, English"],
     ["Belief", "Shiva"],
@@ -422,7 +422,7 @@ function OnboardingScreen({ revealed }: { revealed: boolean }) {
         </div>
         {revealed ? (
           <>
-            <GuruBubble>Namaste, Dheeraj 🙏 I&apos;ll help keep your days calm and your practice steady.</GuruBubble>
+            <GuruBubble>Namaste, Parth 🙏 I&apos;ll help keep your days calm and your practice steady.</GuruBubble>
             <Card delay={0.3} className="ml-0">
               <CardTitle>What the Guru will use</CardTitle>
               <div className="grid grid-cols-2 gap-x-2 gap-y-0.5">

@@ -1,6 +1,6 @@
 // "A day with the AI Guru" — the story page's script, as data.
 //
-// One illustrative day for Dheeraj (the user in Samsarah's Figma), told as moments. Each moment
+// One illustrative day for Parth (the user in Samsarah's Figma), told as moments. Each moment
 // cites the capabilities it uses by ID; the agents shown, the BRD modules lit and the coverage
 // claims are all derived from or checked against the capability map (lib/samsarah/capabilities.ts),
 // so the story can't claim something the map doesn't have. The checks at the bottom run when the
@@ -53,9 +53,9 @@ export interface Moment {
   /** Short label for the day timeline. */
   label: string;
   title: string;
-  /** Who starts it: Dheeraj typing or speaking, or the Guru itself. */
+  /** Who starts it: Parth typing or speaking, or the Guru itself. */
   starter: "user" | "voice" | "guru" | "setup";
-  /** What Dheeraj says, or what the Guru opens with. */
+  /** What Parth says, or what the Guru opens with. */
   opener: string;
   steps: Record<Stage, string>;
   pillars: Pillar[];
@@ -75,11 +75,11 @@ export const MOMENTS: Moment[] = [
     id: "onboarding",
     time: "Day 1",
     label: "Getting to know him",
-    title: "Dheeraj signs up — the Guru gets to know him",
+    title: "Parth signs up — the Guru gets to know him",
     starter: "setup",
     opener: "Name, birth date, language, deity, goal — and his AI-usage consent.",
     steps: {
-      perceive: "Dheeraj answers five questions: name, birth date, language, deity (Shiva), goal (manage stress).",
+      perceive: "Parth answers five questions: name, birth date, language, deity (Shiva), goal (manage stress).",
       reason: "Works out his star sign from his birth date, and what “manage stress” should mean for his answers.",
       plan: "Checks his AI-usage consent first — without it, no AI call at all.",
       act: "Greets him by name; his profile goes into every prompt from now on.",
@@ -99,7 +99,7 @@ export const MOMENTS: Moment[] = [
     label: "Today's horoscope card",
     title: "A horoscope and affirmation written for him",
     starter: "guru",
-    opener: "Your horoscope and affirmation for today, Dheeraj — written for you.",
+    opener: "Your horoscope and affirmation for today, Parth — written for you.",
     steps: {
       perceive: "A new day. His sign is Taurus, his goal is calm, his language Hindi and English.",
       reason: "Today's transits, from the astrology engine, favour steady, careful work.",
@@ -156,7 +156,7 @@ export const MOMENTS: Moment[] = [
     harness: ["tools", "guardrails"],
     screen: "breath",
     today: {
-      reply: "Hi Dheeraj! Here are a few AI-backed recommendations to help manage stress:",
+      reply: "Hi Parth! Here are a few AI-backed recommendations to help manage stress:",
       links: ["Practice Deep Breathing", "Write 200 words in your journal"],
     },
     todayLine: "Typed chat only, with plain links",
