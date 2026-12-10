@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
   images: { unoptimized: true },
+  // Pin the project root to this folder, so a stray lockfile in a parent folder is never picked up.
+  turbopack: { root: __dirname },
 };
 
 export default nextConfig;
