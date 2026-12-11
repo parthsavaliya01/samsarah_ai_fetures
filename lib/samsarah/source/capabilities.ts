@@ -31,6 +31,7 @@ const FALLBACK_DOMAIN: Record<string, string> = {
   numerology: "guru",
   wellness: "practices",
   scripture: "content",
+  content: "content",
   puja: "temple",
   temple: "temple",
   account: "privacy",
@@ -238,44 +239,51 @@ export const capabilities: Capability[] = [
     ["WEL-C12", "AI yoga pose correction", "Computer vision checks posture; separate sub-scope.", "C", "ai", 1, "p3", "ai", ["M22-P3"], { ex: ["(during Tadasana)", "Camera says \"Straighten your back\"."], d: "practices" }],
   ]),
 
-  // ───────────────────────── SCRIPTURE ─────────────────────────
-  ...group("scripture", "texts", [
+  // ───────────────────────── SCRIPTURE Q&A ─────────────────────────
+  ...group("scripture", "verse-search", [
     ["SCR-R1", "Retrieve verses with citations", "Top-K verses with book, chapter and verse metadata.", "R", "ai", 1, "p1", "ai", ["M8.37", "M22-P1"], { ex: ["What is karma yoga?", "Retrieves Bhagavad Gita 3.19 and related verses."] }],
     ["SCR-R2", "Retrieve verse with transliteration and commentaries", "Sanskrit, transliteration and 2–3 meanings.", "R", "svc", 1, "p2", "ai", ["M22-P2"], { ex: ["Show verse 2.47", "Sanskrit + English letters + 2–3 meanings."] }],
+  ]),
+  ...group("scripture", "grounded-answers", [
     ["SCR-C1", "Answer from holy texts with source", "Answer only from approved texts and cite chapter:verse.", "C", "ai", 1, "p1", "ai", ["M8.37", "M8.12"], { ex: ["What is karma yoga?", "Answer + \"(Bhagavad Gita 3.19)\"."] }],
     ["SCR-C2", "No-source fallback", "If nothing relevant is found, say so instead of guessing.", "C", "ai", 1, "p1", "ai", ["M8.37", "M22-P1"], { ex: ["(question outside the texts)", "I don't have guidance on that in my sources."] }],
-    ["SCR-C3", "Bhagavad Gita AI Chat", "Verse explorer: explain a verse in context.", "C", "ai", 1, "p2", "ai", ["M22-P2"]],
     ["SCR-C4", "Answer from expanded texts", "Itihasas, Puranas, Dharma Shastras, Ayurveda.", "C", "ai", 1, "p3", "ai", ["M22-P3"], { ex: ["What does Ayurveda say about sleep?", "Grounded answer with source."] }],
     ["SCR-A1", "Show source line", "Citation under the answer.", "A", "svc", 1, "p1", "shared", ["M8.37", "M22-P1"], { ex: ["(any scripture answer)", "\"(Gita 2.47)\" shown under the answer."] }],
   ]),
-  ...group("scripture", "audio", [
+  ...group("scripture", "verse-explorer", [
+    ["SCR-C3", "Bhagavad Gita AI Chat", "Verse explorer: explain a verse in context.", "C", "ai", 1, "p2", "ai", ["M22-P2"]],
+  ]),
+
+  // ───────────────────────── CONTENT LIBRARY ─────────────────────────
+  // IDs keep their SCR- prefix: they were Scripture capabilities and other files cite them.
+  ...group("content", "audio", [
     ["SCR-R3", "Search audio library", "Bhajans, aarti and music by title or category.", "R", "svc", 1, "p1", "backend", ["M9.4", "M9.5"]],
     ["SCR-A2", "Play audio", "Open the player with a track.", "A", "svc", 1, "p1", "flutter", ["M9.21"]],
     ["SCR-A3", "Favourite audio", "Save a track.", "A", "svc", 2, "p1", "backend", ["M9.29"]],
   ]),
-  ...group("scripture", "video", [
+  ...group("content", "video", [
     ["SCR-R4", "Search video library", "Aarti and spiritual videos.", "R", "svc", 1, "p1", "backend", ["M19.4", "M19.6"]],
     ["SCR-A4", "Play video", "Open video playback.", "A", "svc", 1, "p1", "flutter", ["M19.23"]],
   ]),
-  ...group("scripture", "elibrary", [
+  ...group("content", "elibrary", [
     ["SCR-R5", "Search e-library", "Articles and e-books by title.", "R", "svc", 1, "p1", "backend", ["M20.4", "M20.15"]],
     ["SCR-A5", "Open reader or article", "E-book reader mode or article page.", "A", "svc", 1, "p1", "flutter", ["M20.21", "M20.27"]],
     ["SCR-A6", "Bookmark or save reading", "Save an e-book position or article.", "A", "svc", 2, "p1", "backend", ["M20.26", "M20.41"]],
     ["SCR-C5", "E-book audio assist (TTS)", "Optional AI candidate: read text aloud.", "C", "ai", 1, "proposed", "ai", ["M20.25"]],
   ]),
-  ...group("scripture", "courses", [
+  ...group("content", "courses", [
     ["SCR-R6", "Read course and lesson progress", "Progress and completion status.", "R", "svc", 1, "p1", "backend", ["M11.4", "M11.45"]],
     ["SCR-C6", "Lesson unlock rules", "Unlock after quiz or completion.", "C", "svc", 1, "p1", "backend", ["M11.13", "M11.42"]],
     ["SCR-C7", "Transcript translation", "Optional AI candidate: translate lesson transcripts.", "C", "ai", 1, "proposed", "ai", ["M11.25"]],
     ["SCR-A7", "Resume learning", "Open the next lesson.", "A", "svc", 1, "p1", "flutter", ["M11.46"]],
   ]),
-  ...group("scripture", "quizzes", [
+  ...group("content", "quizzes", [
     ["SCR-R7", "Read quiz history", "Past attempts and levels.", "R", "svc", 1, "p1", "backend", ["M18.30"]],
     ["SCR-C8", "Quiz score calculation", "Score and level progression.", "C", "svc", 1, "p1", "backend", ["M18.31", "M18.25"]],
     ["SCR-C9", "Adaptive questionnaire", "AI-generated questions that unlock content and track growth.", "C", "ai", 1, "p2", "ai", ["M22-P2"], { ex: ["3 AI questions on meditation", "Unlocks the next level."], d: "content" }],
     ["SCR-A8", "Record attempt and award karma", "Save the attempt, award karma, unlock the next level.", "A", "svc", 2, "p1", "backend", ["M18.20", "M18.24"]],
   ]),
-  ...group("scripture", "recommendations", [
+  ...group("content", "recommendations", [
     ["SCR-C10", "Recommended audio", "Rule-based: configured rules or preferences.", "C", "svc", 1, "p1", "backend", ["M9.10", "M9.35"]],
     ["SCR-C11", "Recommended and similar videos", "Rule-based.", "C", "svc", 1, "p1", "backend", ["M19.8", "M19.33", "M19.35"]],
     ["SCR-C12", "Related articles and e-library picks", "Rule-based.", "C", "svc", 1, "p1", "backend", ["M20.39", "M20.43"]],

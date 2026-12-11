@@ -123,15 +123,30 @@ export const agents: Agent[] = [
   },
   {
     id: "scripture",
-    name: "Scripture",
-    icon: "BookOpen",
+    name: "Scripture Q&A",
+    icon: "ScrollText",
     kind: "specialist",
-    modules: ["M8.37", "M9", "M11", "M18", "M19", "M20", "M22"],
+    modules: ["M8.37", "M22"],
     description:
-      "Answers only from approved sacred texts and cites chapter and verse. Also finds audio, video, articles, courses and quizzes.",
+      "Its own agent because it has its own rules: answers only from approved sacred texts, cites chapter and verse, and says so when no source is found.",
     subAreas: [
-      { id: "texts", label: "Sacred texts", icon: "ScrollText",
-        job: "Answers only from approved holy texts and shows the chapter and verse it used; says so when no source is found." },
+      { id: "verse-search", label: "Verse search", icon: "Search",
+        job: "Finds the right verses in the approved texts, with book, chapter and verse, plus Sanskrit, transliteration and meanings." },
+      { id: "grounded-answers", label: "Grounded answers", icon: "ScrollText",
+        job: "Answers only from the verses it found and shows the chapter and verse it used; says so when no source is found." },
+      { id: "verse-explorer", label: "Verse explorer", icon: "BookOpen",
+        job: "Explains a single verse in context, as in the Bhagavad Gita chat (Phase 2)." },
+    ],
+  },
+  {
+    id: "content",
+    name: "Content Library",
+    icon: "Library",
+    kind: "specialist",
+    modules: ["M9", "M11", "M18", "M19", "M20", "M22"],
+    description:
+      "Finds and plays audio and video, opens articles and e-books, tracks courses and quizzes, and recommends what to try next. Mostly app services.",
+    subAreas: [
       { id: "audio", label: "Audio", icon: "Music",
         job: "Finds bhajans, mantras and talks, plays them and saves favourites." },
       { id: "video", label: "Video", icon: "Video",
