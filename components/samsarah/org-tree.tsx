@@ -55,7 +55,7 @@ function OrgTreeVertical() {
   return (
     <div className="flex flex-col items-stretch">
       <Link
-        href={`#agent-${ORCHESTRATOR.key}`}
+        href={agentHref(ORCHESTRATOR)}
         className="mx-auto flex items-center gap-2 rounded-xl bg-violet-500 px-4 py-2 text-sm font-semibold text-white shadow-sm"
       >
         <AgentIcon name={ORCHESTRATOR.icon} className="size-4" />
@@ -65,7 +65,7 @@ function OrgTreeVertical() {
         {LAYERS.map((layer) => (
           <Link
             key={layer.key}
-            href={`#agent-${layer.key}`}
+            href={agentHref(layer)}
             className={cn(
               "flex flex-col rounded-lg border border-dashed bg-background px-2 py-1 text-xs",
               layer.optional ? "border-slate-400/60 opacity-75" : "border-slate-400",
@@ -85,7 +85,7 @@ function OrgTreeVertical() {
           <li key={a.key} className="relative">
             <span className="absolute top-4 -left-4 w-4 border-t border-dashed border-violet-400/70" />
             <Link
-              href={`#agent-${a.key}`}
+              href={agentHref(a)}
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-lg border bg-background px-2.5 py-1.5 text-xs font-medium text-foreground",
                 agentProposed(a) ? "border-dashed border-amber-500/70" : "border-violet-500/60",
@@ -150,7 +150,7 @@ function OrgTreeWide({ flow }: { flow: boolean }) {
           <div className="absolute top-0 left-1/2 z-10 -translate-x-1/2" style={{ height: ROOT_H }}>
             <PulseRings />
             <Link
-              href={`#agent-${ORCHESTRATOR.key}`}
+              href={agentHref(ORCHESTRATOR)}
               title={ORCHESTRATOR.tagline}
               className="relative flex h-full items-center gap-2 rounded-xl bg-violet-500 px-4 text-sm font-semibold whitespace-nowrap text-white shadow-sm"
             >
@@ -186,7 +186,7 @@ function LayerGroup({ layers, side }: { layers: Agent[]; side: "left" | "right" 
       {layers.map((layer) => (
         <Link
           key={layer.key}
-          href={`#agent-${layer.key}`}
+          href={agentHref(layer)}
           title={layer.tagline}
           className={cn(
             "flex flex-col rounded-lg border border-dashed bg-background px-2.5 py-1 text-xs shadow-sm hover:border-foreground/40",
@@ -215,7 +215,7 @@ function Column({ agent, index, flow }: { agent: Agent; index: number; flow: boo
   return (
     <div className="flex flex-col items-center px-1">
       <Link
-        href={`#agent-${agent.key}`}
+        href={agentHref(agent)}
         title={agent.tagline}
         className={cn(
           "z-10 flex h-8 items-center gap-1.5 rounded-lg border bg-background px-2.5 text-xs font-medium whitespace-nowrap text-foreground shadow-sm transition-transform hover:-translate-y-0.5",

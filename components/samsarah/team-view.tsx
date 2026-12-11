@@ -22,8 +22,8 @@ export const agentHref = (a: Agent) => `/samsarah/capability-map/agents/${a.key}
 export function TeamView() {
   return (
     <div className="flex flex-col items-stretch">
-      {/* The whole team as one tree; the Guru, specialists and layers jump to their cards below,
-          a sub-domain opens its specialist's capability map. */}
+      {/* The whole team as one tree; every agent, layer and sub-domain opens that agent's own
+          capability map (its sub-domains × Retrieve / Compute / Act). */}
       <div className="mb-4 rounded-2xl border border-border p-4">
         <p className="mb-2 text-center text-xs font-medium tracking-wide text-muted-foreground uppercase">
           The AI Guru, its specialists and what each one covers
