@@ -1,7 +1,7 @@
 # Samsarah — AI Guru capability map (showcase)
 
 A standalone, static copy of the Samsarah capability map pages: the team, every agent's map,
-the agent harness, all capabilities, and "A day with the AI Guru". No database, no login, no secrets.
+the agent harness, how the guardrails and the Scripture agent answer, all capabilities, and "A day with the AI Guru". No database, no login, no secrets.
 
 Source of truth: the `optifyn-athena` repo (`app/samsarah`, `components/samsarah`, `lib/samsarah`).
 Copy changes across from there, then redeploy.

@@ -32,6 +32,11 @@ const SHORT: Record<string, string> = {
 };
 const label = (a: Agent) => SHORT[a.key] ?? a.name;
 
+// Sub-domains that run as their own sub-agent under a specialist. Every other sub-domain is part
+// of its specialist, not an agent of its own. Keyed "agent/sub-domain".
+const SUB_AGENTS = new Set(["astrology/horoscope", "astrology/kundli"]);
+const isSubAgent = (a: Agent, s: SubDomain) => SUB_AGENTS.has(`${a.key}/${s.key}`);
+
 
 const subProposed = (s: SubDomain) => Object.values(s.capabilities).flat().every((c) => c.module === PROPOSED_MODULE);
 const agentProposed = (a: Agent) => a.subdomains.every(subProposed);
@@ -96,17 +101,29 @@ function OrgTreeVertical() {
             </Link>
             <div className="mt-1.5 flex flex-wrap gap-1">
               {a.subdomains.map((s) => {
+                const sub = isSubAgent(a, s);
                 return (
                   <Link
                     key={s.key}
                     href={agentHref(a)}
                     className={cn(
                       "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] text-foreground",
-                      subProposed(s) ? "border-dashed border-amber-500/70" : "border-violet-500/40",
+                      sub
+                        ? "border-violet-500 bg-violet-500 font-semibold text-white"
+                        : subProposed(s)
+                          ? "border-dashed border-amber-500/70"
+                          : "border-violet-500/40",
                     )}
                   >
-                    <AgentIcon name={s.icon} className={cn("size-3", subProposed(s) ? "text-amber-600 dark:text-amber-400" : "text-violet-600 dark:text-violet-300")} />
+                    <AgentIcon
+                      name={s.icon}
+                      className={cn(
+                        "size-3",
+                        sub ? "text-white" : subProposed(s) ? "text-amber-600 dark:text-amber-400" : "text-violet-600 dark:text-violet-300",
+                      )}
+                    />
                     {s.name}
+                    {sub && <span className="font-normal opacity-80">· sub-agent</span>}
                   </Link>
                 );
               })}
@@ -114,6 +131,7 @@ function OrgTreeVertical() {
           </li>
         ))}
       </ul>
+      <SubAgentLegend className="mt-4" />
     </div>
   );
 }
@@ -170,6 +188,7 @@ function OrgTreeWide({ flow }: { flow: boolean }) {
             <Column key={a.key} agent={a} index={i} flow={flow} />
           ))}
         </div>
+        <SubAgentLegend className="mt-2" />
       </div>
     </div>
   );
@@ -243,6 +262,7 @@ function Column({ agent, index, flow }: { agent: Agent; index: number; flow: boo
 
         {subs.map((s, j) => {
           const proposed = subProposed(s);
+          const sub = isSubAgent(agent, s);
           return (
             <div key={s.key} className="absolute flex items-center" style={{ top: centre(j) - DOT / 2, left: SPINE, right: 0 }}>
               <span className={cn("w-2 shrink-0 border-t border-dashed", line)} />
@@ -250,23 +270,56 @@ function Column({ agent, index, flow }: { agent: Agent; index: number; flow: boo
                 <span
                   className={cn(
                     "flex shrink-0 items-center justify-center rounded-full border bg-background transition-transform group-hover:-translate-y-0.5",
-                    proposed
-                      ? "border-dashed border-amber-500/70 text-amber-700 dark:text-amber-400"
-                      : "border-violet-500 text-violet-700 shadow-[0_0_0_3px] shadow-violet-500/15 dark:text-violet-300",
+                    sub
+                      ? "border-violet-500 bg-violet-500 text-white shadow-[0_0_0_4px] shadow-violet-500/30"
+                      : proposed
+                        ? "border-dashed border-amber-500/70 text-amber-700 dark:text-amber-400"
+                        : "border-violet-500 text-violet-700 shadow-[0_0_0_3px] shadow-violet-500/15 dark:text-violet-300",
                   )}
                   style={{ width: DOT, height: DOT }}
                 >
                   <AgentIcon name={s.icon} className="size-3.5" />
                 </span>
-                <span className="line-clamp-2 text-[11px] leading-tight font-medium text-foreground">
-                  {/* a soft hyphen lets the one long word wrap inside its column */}
-                  {s.name.replace("Recommendations", "Recommen­dations")}
+                <span className="flex min-w-0 flex-col items-start gap-0.5">
+                  <span className={cn("line-clamp-2 text-[11px] leading-tight text-foreground", sub ? "font-semibold" : "font-medium")}>
+                    {/* a soft hyphen lets the one long word wrap inside its column */}
+                    {s.name.replace("Recommendations", "Recommen\u00ADdations")}
+                  </span>
+                  {sub && <SubAgentTag />}
                 </span>
               </Link>
             </div>
           );
         })}
       </div>
+    </div>
+  );
+}
+
+function SubAgentTag() {
+  return (
+    <span className="rounded-full bg-violet-500/15 px-1.5 py-px text-[9px] leading-none font-semibold tracking-wide text-violet-700 uppercase dark:text-violet-300">
+      Sub-agent
+    </span>
+  );
+}
+
+/** Explains the two kinds of item under a specialist. */
+function SubAgentLegend({ className }: { className?: string }) {
+  return (
+    <div className={cn("flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-[11px] text-muted-foreground", className)}>
+      <span className="flex items-center gap-1.5">
+        <span className="size-3.5 rounded-full border border-violet-500 bg-violet-500 shadow-[0_0_0_3px] shadow-violet-500/30" />
+        <span>
+          <span className="font-medium text-foreground">Sub-agent</span>: runs as its own agent under the specialist
+        </span>
+      </span>
+      <span className="flex items-center gap-1.5">
+        <span className="size-3.5 rounded-full border border-violet-500 bg-background" />
+        <span>
+          <span className="font-medium text-foreground">Part of the specialist</span>: an area it covers, not a separate agent
+        </span>
+      </span>
     </div>
   );
 }

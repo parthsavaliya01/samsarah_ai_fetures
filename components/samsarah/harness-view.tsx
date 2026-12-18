@@ -94,9 +94,19 @@ export function HarnessView() {
         <p className="mb-3 text-[11px] font-semibold tracking-wider text-emerald-700 uppercase dark:text-emerald-400">
           The AI Guru&apos;s agent harness · click a part to see its capabilities
         </p>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:grid-rows-3">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {HARNESS_PARTS.map((p) => (
-            <PartCard key={p.key} part={p} onOpen={() => setOpen(p)} />
+            <div key={p.key} className={cn("flex flex-col gap-2", POSITION[p.key])}>
+              <PartCard part={p} onOpen={() => setOpen(p)} />
+              {p.more && (
+                <Link
+                  href={p.more.href}
+                  className="rounded-xl border border-emerald-500/50 bg-emerald-500/10 px-4 py-2.5 text-xs font-medium text-emerald-800 transition-colors hover:bg-emerald-500/15 dark:text-emerald-300"
+                >
+                  {p.more.label}
+                </Link>
+              )}
+            </div>
           ))}
           <button
             type="button"
@@ -185,10 +195,7 @@ function PartCard({ part: p, onOpen }: { part: HarnessPartInfo & { key: HarnessP
     <button
       type="button"
       onClick={onOpen}
-      className={cn(
-        "group flex flex-col gap-2 rounded-2xl border border-border bg-card p-4 text-left ring-1 ring-foreground/5 transition-colors hover:border-emerald-500/60",
-        POSITION[p.key],
-      )}
+      className="group flex flex-1 flex-col gap-2 rounded-2xl border border-border bg-card p-4 text-left ring-1 ring-foreground/5 transition-colors hover:border-emerald-500/60"
     >
       <div className="flex items-center gap-2">
         <span className="flex size-8 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
