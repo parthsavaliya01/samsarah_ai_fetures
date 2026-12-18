@@ -20,6 +20,8 @@ export interface HarnessPartInfo {
   capabilityIds: string[];
   /** Shown at the top of the part's dialog. */
   note?: string;
+  /** A page that explains this part in depth, linked under its card. */
+  more?: { label: string; href: string };
 }
 
 export const HARNESS_PARTS: (HarnessPartInfo & { key: HarnessPart })[] = [
@@ -60,6 +62,10 @@ export const HARNESS_PARTS: (HarnessPartInfo & { key: HarnessPart })[] = [
     does: "Checks every request before the model and every answer after it: identity, consent, risk, injection, grounding and safe output.",
     example: "“Should I stop my BP medicine?” → classed medical → disclaimer and a nudge to a doctor, never dosage advice.",
     capabilityIds: ["GUR-R2", "GUR-R3", "GUR-A8", "GUR-C11", "GUR-C12", "GUR-C13", "GUR-C14", "WEL-C3", "PLT-A5"],
+    more: {
+      label: "How guardrails and the Scripture agent answer with care →",
+      href: "/samsarah/capability-map/scripture-guardrails",
+    },
   },
   {
     key: "approval",
