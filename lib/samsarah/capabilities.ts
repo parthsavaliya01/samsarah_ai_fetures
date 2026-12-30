@@ -75,6 +75,12 @@ export interface Agent {
 
 export const CAPABILITY_GROUPS: CapabilityGroup[] = ["retrieve", "compute", "act"];
 
+export const GROUP_INFO: Record<CapabilityGroup, { label: string; blurb: string }> = {
+  retrieve: { label: "Retrieve", blurb: "Obtain context or information" },
+  compute: { label: "Compute", blurb: "Analyze, interpret, decide, generate" },
+  act: { label: "Act", blurb: "Create, modify, send, trigger" },
+};
+
 export const TIER_LABEL: Record<CapabilityTier, string> = {
   1: "Read-only / informational",
   2: "Personalization write",

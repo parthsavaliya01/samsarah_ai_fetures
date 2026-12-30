@@ -6,6 +6,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { cn } from "@/lib/utils";
 import {
   CAPABILITY_GROUPS,
+  GROUP_INFO,
   OWNER_LABEL,
   PROPOSED_MODULE,
   TIER_LABEL,
@@ -33,11 +34,6 @@ export interface MatrixRow {
   capabilities: Record<CapabilityGroup, Capability[]>;
 }
 
-const GROUP_INFO: Record<CapabilityGroup, { label: string; blurb: string }> = {
-  retrieve: { label: "Retrieve", blurb: "Obtain context or information" },
-  compute: { label: "Compute", blurb: "Analyze, interpret, decide, generate" },
-  act: { label: "Act", blurb: "Create, modify, send, trigger" },
-};
 
 /** Totals plus the service/AI and tier legend, for whatever scope the page shows. */
 export function CapabilityLegend({ scope, capabilities }: { scope: string; capabilities: Capability[] }) {

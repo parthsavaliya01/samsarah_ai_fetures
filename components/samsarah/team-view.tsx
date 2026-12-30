@@ -4,6 +4,7 @@ import { AgentIcon } from "@/components/samsarah/agent-icon";
 import { SplitBar } from "@/components/samsarah/capability-map";
 import { OrgTree } from "@/components/samsarah/org-tree";
 import { sourceLabel } from "@/components/samsarah/source-label";
+import { agentHref } from "@/components/samsarah/stage-board";
 import { cn } from "@/lib/utils";
 import {
   CORE_LAYERS,
@@ -16,7 +17,7 @@ import {
   type Agent,
 } from "@/lib/samsarah/capabilities";
 
-export const agentHref = (a: Agent) => `/samsarah/capability-map/agents/${a.key}`;
+export { agentHref };
 
 // The org chart: the Guru on top, the specialists it delegates to, the shared layers underneath.
 export function TeamView() {

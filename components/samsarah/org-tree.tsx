@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion } from "motion/react";
 import { AgentIcon } from "@/components/samsarah/agent-icon";
+import { agentHref, isSubAgent, subHref } from "@/components/samsarah/stage-board";
 import { LAYERS, ORCHESTRATOR, PROPOSED_MODULE, SPECIALISTS, type Agent, type SubDomain } from "@/lib/samsarah/capabilities";
 import { cn } from "@/lib/utils";
 
@@ -32,15 +33,10 @@ const SHORT: Record<string, string> = {
 };
 const label = (a: Agent) => SHORT[a.key] ?? a.name;
 
-// Sub-domains that run as their own sub-agent under a specialist. Every other sub-domain is part
-// of its specialist, not an agent of its own. Keyed "agent/sub-domain".
-const SUB_AGENTS = new Set(["astrology/horoscope", "astrology/kundli"]);
-const isSubAgent = (a: Agent, s: SubDomain) => SUB_AGENTS.has(`${a.key}/${s.key}`);
 
 
 const subProposed = (s: SubDomain) => Object.values(s.capabilities).flat().every((c) => c.module === PROPOSED_MODULE);
 const agentProposed = (a: Agent) => a.subdomains.every(subProposed);
-const agentHref = (a: Agent) => `/samsarah/capability-map/agents/${a.key}`;
 
 export function OrgTree({ flow = true }: { flow?: boolean }) {
   return (
@@ -105,7 +101,7 @@ function OrgTreeVertical() {
                 return (
                   <Link
                     key={s.key}
-                    href={agentHref(a)}
+                    href={subHref(a, s)}
                     className={cn(
                       "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] text-foreground",
                       sub
@@ -266,7 +262,7 @@ function Column({ agent, index, flow }: { agent: Agent; index: number; flow: boo
           return (
             <div key={s.key} className="absolute flex items-center" style={{ top: centre(j) - DOT / 2, left: SPINE, right: 0 }}>
               <span className={cn("w-2 shrink-0 border-t border-dashed", line)} />
-              <Link href={agentHref(agent)} title={s.summary} className="group flex min-w-0 items-center gap-1.5">
+              <Link href={subHref(agent, s)} title={s.summary} className="group flex min-w-0 items-center gap-1.5">
                 <span
                   className={cn(
                     "flex shrink-0 items-center justify-center rounded-full border bg-background transition-transform group-hover:-translate-y-0.5",
