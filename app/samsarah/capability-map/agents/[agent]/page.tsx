@@ -5,11 +5,10 @@ import { Badge } from "@/components/ui/badge";
 import { AgentIcon } from "@/components/samsarah/agent-icon";
 import { CapabilityLegend, CapabilityMatrix } from "@/components/samsarah/capability-map";
 import { sourceLabel } from "@/components/samsarah/source-label";
-import { SubAreaLinks, agentHref } from "@/components/samsarah/stage-board";
-import { AGENTS, ORCHESTRATOR, SPECIALISTS, agentCapabilities, capabilitiesOf, layerUsers, layersOf, type Agent } from "@/lib/samsarah/capabilities";
+import { agentHref } from "@/components/samsarah/team-view";
+import { AGENTS, ORCHESTRATOR, SPECIALISTS, capabilitiesOf, layerUsers, layersOf, type Agent } from "@/lib/samsarah/capabilities";
 
-// One agent's own capability map: Retrieve / Compute / Act for the whole agent, all sub-areas together.
-// Each sub-area has its own page (./[sub]) with only its capabilities.
+// One agent's own capability map: its sub-domains × Retrieve / Compute / Act.
 
 export const dynamicParams = false;
 
@@ -28,8 +27,13 @@ export default async function SamsarahAgentPage({ params }: PageProps<"/samsarah
   const agent = AGENTS.find((a) => a.key === key);
   if (!agent) notFound();
 
-  const caps = agentCapabilities(agent);
-  const rows = [{ key: agent.key, name: agent.name, summary: agent.tagline, subtitle: sourceLabel(capabilitiesOf(caps)), capabilities: caps }];
+  const rows = agent.subdomains.map((s) => ({
+    key: s.key,
+    name: s.name,
+    summary: s.summary,
+    subtitle: sourceLabel(capabilitiesOf(s.capabilities)),
+    capabilities: s.capabilities,
+  }));
 
   return (
     <section className="flex flex-col gap-6">
@@ -60,15 +64,8 @@ export default async function SamsarahAgentPage({ params }: PageProps<"/samsarah
       </div>
 
       <div className="flex flex-col gap-4">
-        <CapabilityLegend scope={`${agent.subdomains.length} sub-domains`} capabilities={capabilitiesOf(caps)} />
+        <CapabilityLegend scope={`${agent.subdomains.length} sub-domains`} capabilities={rows.flatMap((r) => capabilitiesOf(r.capabilities))} />
         <CapabilityMatrix rows={rows} />
-      </div>
-
-      <div className="flex flex-col gap-2">
-        <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-          Open one sub-area&apos;s own Retrieve / Compute / Act map
-        </p>
-        <SubAreaLinks agent={agent} />
       </div>
     </section>
   );
